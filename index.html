@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz-App</title>
+<meta name="description" content="Allgemeinwissen-Quiz mit Live-Fragen aus der Open Trivia Database.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>🧠 Quiz-App</h1>
+      <p class="subtitle">Allgemeinwissen — Fragen live von der Open Trivia Database (auf Englisch).</p>
+    </header>
+
+    <!-- ---- Start-Screen ---- -->
+    <section class="screen" id="startScreen">
+      <div class="field">
+        <label for="categorySelect">Kategorie</label>
+        <select id="categorySelect">
+          <option value="">Beliebig</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="difficultySelect">Schwierigkeit</label>
+        <select id="difficultySelect">
+          <option value="">Beliebig</option>
+          <option value="easy">Leicht</option>
+          <option value="medium">Mittel</option>
+          <option value="hard">Schwer</option>
+        </select>
+      </div>
+      <button class="btn-primary" id="startBtn">Quiz starten</button>
+      <p class="status" id="startStatus"></p>
+    </section>
+
+    <!-- ---- Quiz-Screen ---- -->
+    <section class="screen" id="quizScreen" hidden>
+      <div class="quiz-meta">
+        <span id="questionProgress">Frage 1/10</span>
+        <span id="scoreDisplay">Punkte: 0</span>
+      </div>
+      <p class="question-category" id="questionCategory"></p>
+      <h2 class="question-text" id="questionText"></h2>
+      <div class="answers" id="answersList"></div>
+      <button class="btn-primary" id="nextBtn" hidden>Nächste Frage</button>
+    </section>
+
+    <!-- ---- Ergebnis-Screen ---- -->
+    <section class="screen" id="resultScreen" hidden>
+      <h2>Fertig! 🎉</h2>
+      <p class="result-score" id="resultScore"></p>
+      <button class="btn-primary" id="restartBtn">Neues Quiz</button>
+    </section>
+
+    <footer class="app-footer">
+      <span class="credit">Fragen: <a href="https://opentdb.com" target="_blank" rel="noopener">opentdb.com</a></span>
+      <a href="https://74faruk.github.io" target="_blank" rel="noopener">← Zurück zum Portfolio</a>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
